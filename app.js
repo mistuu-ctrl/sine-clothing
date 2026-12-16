@@ -1,0 +1,9 @@
+const CART_KEY='sine_cart_v1';
+function getCart(){try{return JSON.parse(localStorage.getItem(CART_KEY)||'[]')}catch(e){return []}}
+function saveCart(cart){localStorage.setItem(CART_KEY,JSON.stringify(cart));renderCart()}
+function addToBag(name='SINÉ SIGNATURE 001',price=699){const cart=getCart();cart.push({name,price});saveCart(cart);document.getElementById('cartPanel')?.classList.add('open')}
+function renderCart(){const cart=getCart();const count=document.querySelectorAll('[data-bag-count]');count.forEach(x=>x.textContent=cart.length);const list=document.getElementById('cartItems');if(list){list.innerHTML=cart.length?cart.map((item,i)=>`<div class="cart-item"><b>${item.name}</b><br>₹${item.price} <button class="text-link" style="float:right;background:none;border:0;color:#aaa" onclick="removeItem(${i})">Remove</button></div>`).join(''):'<p class="muted">Your bag is empty.</p>'}}
+function removeItem(i){const c=getCart();c.splice(i,1);saveCart(c)}
+function openCart(){document.getElementById('cartPanel')?.classList.add('open')}
+function closeCart(){document.getElementById('cartPanel')?.classList.remove('open')}
+document.addEventListener('DOMContentLoaded',()=>{renderCart();document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>addToBag()));document.querySelectorAll('[data-open-cart]').forEach(b=>b.addEventListener('click',openCart));document.querySelectorAll('[data-close-cart]').forEach(b=>b.addEventListener('click',closeCart));document.querySelectorAll('.size').forEach(b=>b.addEventListener('click',()=>{b.parentElement.querySelectorAll('.size').forEach(x=>x.classList.remove('active'));b.classList.add('active')}));const form=document.getElementById('contactForm');if(form)form.addEventListener('submit',e=>{e.preventDefault();alert('Thanks for contacting SINÉ. Please connect a business email before accepting customer enquiries.');form.reset()})});
